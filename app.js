@@ -1,6 +1,13 @@
 const searchInput = document.querySelector("#search-input");
 const searchBtn = document.querySelector("#search-btn");
 
+const address = document.querySelector("#address");
+const conditions = document.querySelector("#conditions");
+const temp = document.querySelector("#temp");
+const feelslike = document.querySelector("#feelslike");
+const humidity = document.querySelector("#humidity");
+const windspeed = document.querySelector("#windspeed");
+
 let currentLocation = "Helsinki";
 let unitGroup = "metric";
 
@@ -22,7 +29,14 @@ async function getWeather() {
   }
 
   const data = await response.json();
+  console.log(data);
   console.log(data.currentConditions);
+  address.textContent = data.resolvedAddress.toUpperCase();
+  conditions.textContent = data.currentConditions.conditions.toUpperCase();
+  temp.textContent = data.currentConditions.temp + "℃";
+  feelslike.textContent = `FEELS LIKE: ${data.currentConditions.feelslike}℃`;
+  humidity.textContent = `HUMIDITY: ${data.currentConditions.humidity}%`;
+  windspeed.textContent = `WIND: ${data.currentConditions.windspeed} km/h`;
 }
 
 getWeather().catch(console.error);

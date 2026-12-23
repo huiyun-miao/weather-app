@@ -4,10 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-    <input type="search" id="search-input" />
+    <input type="search" id="search-input" placeholder="Search location" />
     <button id="search-btn">Search</button>
+    <div id="weather-info">
+      <p id="address"></p>
+      <p id="conditions"></p>
+      <div id="weather-details">
+        <div id="temp"></div>
+        <div id="other">
+          <p id="feelslike"></p>
+          <p id="humidity"></p>
+          <p id="windspeed"></p>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
