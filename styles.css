@@ -14,7 +14,9 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-#search-container {
+
+#search-container,
+#error-container {
   display: flex;
   justify-content: center;
 }
@@ -39,6 +41,14 @@ body {
 
 #search-bar::placeholder {
   color: #999;
+}
+
+#error-container {
+  height: 20px;
+}
+
+#error-message {
+  color: orange;
 }
 
 #weather-info {
