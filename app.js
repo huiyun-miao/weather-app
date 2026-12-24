@@ -1,5 +1,4 @@
 const searchBar = document.querySelector("#search-bar");
-const searchBtn = document.querySelector("#search-btn");
 
 const address = document.querySelector("#address");
 const conditions = document.querySelector("#conditions");
@@ -40,8 +39,11 @@ async function getWeather() {
 
 getWeather().catch(console.error);
 
-searchBtn.addEventListener("click", () => {
-  currentLocation = searchBar.value;
-  url = updateUrl(currentLocation, unitGroup);
-  getWeather();
+searchBar.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    currentLocation = searchBar.value;
+    searchBar.value = "";
+    url = updateUrl(currentLocation, unitGroup);
+    getWeather();
+  }
 });
