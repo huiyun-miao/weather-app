@@ -5,10 +5,16 @@
 
 body {
   font-family: Calibri, sans-serif;
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 #weather-info {
   margin: 15% 20%;
+  color: white;
 }
 
 #address {
@@ -37,7 +43,7 @@ body {
 }
 
 #other {
-  border-left: solid #000000;
+  border-left: solid white;
 }
 
 #feelslike,

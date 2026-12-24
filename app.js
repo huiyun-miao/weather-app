@@ -1,4 +1,4 @@
-const searchInput = document.querySelector("#search-input");
+const searchBar = document.querySelector("#search-bar");
 const searchBtn = document.querySelector("#search-btn");
 
 const address = document.querySelector("#address");
@@ -29,8 +29,7 @@ async function getWeather() {
   }
 
   const data = await response.json();
-  console.log(data);
-  console.log(data.currentConditions);
+
   address.textContent = data.resolvedAddress.toUpperCase();
   conditions.textContent = data.currentConditions.conditions.toUpperCase();
   temp.textContent = data.currentConditions.temp + "℃";
@@ -42,7 +41,7 @@ async function getWeather() {
 getWeather().catch(console.error);
 
 searchBtn.addEventListener("click", () => {
-  currentLocation = searchInput.value;
+  currentLocation = searchBar.value;
   url = updateUrl(currentLocation, unitGroup);
   getWeather();
 });
